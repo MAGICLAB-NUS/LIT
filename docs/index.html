@@ -24,18 +24,55 @@ a:hover { color:#143d81; }
 button, summary, a { -webkit-tap-highlight-color:transparent; }
 :focus-visible { outline:3px solid #6d9be3; outline-offset:5px; }
 .wrap { width:min(100% - 48px,1040px); margin:auto; }
+/* Cinematic intro: the banner clip with timed captions, then the title. */
+.cine { padding:0; border:0; --ease:cubic-bezier(.2,.7,.2,1); position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden; background:#05070d; color:#fff; }
+.cine video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.cine::after { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(90deg,rgba(5,7,13,.86) 0%,rgba(5,7,13,.55) 45%,rgba(5,7,13,.08) 80%),linear-gradient(0deg,rgba(5,7,13,.6),transparent 40%); opacity:0; transition:opacity 1.4s var(--ease); }
+.cine.done::after { opacity:1; }
+.letterbox { position:absolute; left:0; right:0; height:9vh; background:#000; z-index:2; transition:transform 1.4s var(--ease); }
+.letterbox.top { top:0; } .letterbox.bottom { bottom:0; }
+.cine.done .letterbox.top { transform:translateY(-100%); } .cine.done .letterbox.bottom { transform:translateY(100%); }
+.intro-caps { position:absolute; left:0; right:0; bottom:calc(9vh + 36px); z-index:3; pointer-events:none; }
+.intro-caps p { position:absolute; left:50%; bottom:0; width:min(92vw,900px); margin:0; text-align:center; color:rgba(255,255,255,.86); font-size:clamp(22px,3vw,38px); font-weight:500; letter-spacing:-.02em; line-height:1.25; text-shadow:0 2px 24px #000a; transform:translate(-50%,14px); opacity:0; filter:blur(8px); transition:opacity .6s var(--ease),transform .6s var(--ease),filter .6s var(--ease); }
+.intro-caps b { color:#fff; font-weight:600; }
+.intro-caps p.on { opacity:1; transform:translate(-50%,0); filter:none; }
+.intro-title { position:absolute; z-index:3; left:max(6vw,24px); top:50%; transform:translateY(-50%); max-width:640px; pointer-events:none; }
+.intro-title > * { opacity:0; transform:translateY(24px); filter:blur(10px); transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease); }
+.cine.done .intro-title > * { opacity:1; transform:none; filter:none; }
+.cine.done .intro-title > :nth-child(2) { transition-delay:.12s; } .cine.done .intro-title > :nth-child(3) { transition-delay:.3s; } .cine.done .intro-title > :nth-child(4) { transition-delay:.45s; }
+.intro-kicker { margin:0 0 12px; color:#8fb3ff; font-size:13px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; }
+.intro-title h2 { margin:0; font-size:clamp(72px,11vw,150px); line-height:.9; font-weight:600; letter-spacing:-.05em; color:#fff; }
+.intro-title h2 span { background:linear-gradient(95deg,#6d9be3,#c3d6ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.intro-sub { margin:18px 0 30px; max-width:560px; color:rgba(255,255,255,.76); font-size:clamp(18px,1.8vw,23px); line-height:1.4; text-align:left; }
+.intro-stats { display:flex; gap:34px; }
+.intro-stats b { display:block; font-size:clamp(24px,2.6vw,34px); font-weight:600; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+.intro-stats span { font-size:12px; color:rgba(255,255,255,.58); text-transform:uppercase; letter-spacing:.1em; }
+.intro-skip { position:absolute; z-index:4; right:22px; top:calc(9vh + 18px); border:0; background:rgba(255,255,255,.12); color:rgba(255,255,255,.85); font:500 13px "IBM Plex Sans",sans-serif; padding:8px 14px; border-radius:999px; cursor:pointer; backdrop-filter:blur(8px); transition:opacity .6s; }
+.intro-skip:hover { background:rgba(255,255,255,.2); }
+.cine.done .intro-skip { opacity:0; pointer-events:none; }
+.intro-scroll { position:absolute; z-index:4; left:50%; bottom:26px; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:10px; color:rgba(255,255,255,.65); font-size:12px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; text-decoration:none; opacity:0; transition:opacity 1s .8s; }
+.intro-scroll:hover { color:#fff; }
+.cine.done .intro-scroll { opacity:1; }
+.intro-scroll span { width:22px; height:36px; border:2px solid currentColor; border-radius:12px; position:relative; }
+.intro-scroll span::after { content:""; position:absolute; left:50%; top:7px; width:3px; height:7px; margin-left:-1.5px; border-radius:2px; background:currentColor; animation:wheel 1.6s infinite; }
+@keyframes wheel { 0% { transform:translateY(0); opacity:1; } 100% { transform:translateY(12px); opacity:0; } }
+@media(max-width:640px) { .cine video { top:16vh; bottom:auto; height:auto; aspect-ratio:16/9; } .intro-caps { bottom:auto; top:calc(16vh + 56.25vw + 64px); } .intro-caps p { bottom:auto; top:0; font-size:24px; } .intro-title { left:20px; right:20px; top:auto; bottom:calc(9vh + 80px); transform:none; } .intro-stats { gap:20px; } .intro-skip { top:calc(9vh + 12px); right:14px; } .cine::after { background:linear-gradient(0deg,rgba(5,7,13,.92) 10%,rgba(5,7,13,.35) 60%,rgba(5,7,13,.1)); } }
 .hero { padding:64px 0 28px; text-align:center; }
 .venue,.kicker { color:var(--accent); font-size:12px; letter-spacing:.12em; font-weight:600; text-transform:uppercase; margin:0 0 14px; }
 .brand { display:inline-flex; align-items:center; gap:10px; padding:8px 20px; border:1px solid #d8e2f2; border-radius:8px; font-weight:600; letter-spacing:.12em; font-size:28px; color:var(--accent); margin-bottom:20px; }
 h1 { max-width:1000px; font-size:clamp(30px,4.5vw,48px); font-weight:600; letter-spacing:-.03em; line-height:1.15; margin:0 auto 18px; text-align:center; text-wrap:balance; }
-.authors { margin:26px 0 8px; font-size:16px; text-align:center; }
-.authors a { color:var(--ink); text-decoration:none; }
+.authors { display:flex; flex-wrap:wrap; justify-content:center; gap:8px 30px; margin:30px 0 10px; font-size:20px; font-weight:500; }
+.authors > span { color:var(--ink); }
+.authors a { color:var(--ink); text-decoration:none; border-bottom:1.5px solid #cfdcf2; transition:color .2s,border-color .2s; }
+.authors a:hover { color:var(--accent); border-color:var(--accent); }
 sup { font-size:10px; margin-left:2px; color:var(--muted); }
-.notes { font-size:12px; color:var(--muted); margin:4px 0 18px; text-align:center; }
-.logos { display:flex; justify-content:center; align-items:center; gap:32px; margin:18px 0 24px; }
-.logos span { display:flex; align-items:flex-start; gap:5px; }
-.logos i { font-size:11px; font-style:normal; color:var(--muted); }
-.logos img { height:44px; width:auto; max-width:170px; object-fit:contain; }
+.authors sup { font-size:12px; color:var(--accent); }
+.notes { font-size:13px; color:var(--muted); margin:4px 0 18px; text-align:center; }
+.logos { display:flex; justify-content:center; align-items:flex-start; gap:56px; margin:26px 0 30px; }
+.logos span { display:flex; flex-direction:column; align-items:center; gap:10px; width:150px; }
+.logos i { font-size:13px; font-style:normal; color:var(--ink-2); line-height:1.35; text-align:center; }
+.logos i sup { font-size:11px; color:var(--accent); margin:0 3px 0 0; }
+.logos img { height:84px; width:auto; max-width:170px; object-fit:contain; }
 .links { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; }
 .links a { display:inline-flex; align-items:center; gap:8px; text-decoration:none; color:var(--ink); border:1px solid #dce1e8; border-radius:7px; padding:9px 17px; font-size:14px; font-weight:500; background:#fff; }
 .links a:first-child { background:var(--ink); border-color:var(--ink); color:#fff; }
@@ -105,7 +142,7 @@ tr.lit { background:#f5f8fc; } .num { font-family:var(--f-mono); font-size:12px;
 footer { padding:30px 0 44px; color:var(--muted); font-size:13px; }
 footer .wrap { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
 footer a { color:var(--muted); }
-@media(max-width:640px) { .wrap { width:calc(100% - 36px); } .hero { padding-top:38px; } .authors { max-width:330px; margin:22px auto 8px; line-height:2; } .logos { gap:18px; } .logos img { height:32px; max-width:110px; } .toc .wrap { justify-content:flex-start; gap:24px; } .stages,.insights { grid-template-columns:1fr; gap:22px; } .stats { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; } section { padding:40px 0; } .intro { font-size:17px; } .gallery { grid-template-columns:1fr; } .rr-tabs { gap:6px; } .rr-tabs button { padding:8px 11px; font-size:13px; } .rr-tag { font-size:11px; top:6px; } .rr-tag.base { left:6px; } .rr-tag.lit { left:calc(50% + 6px); } }
+@media(max-width:640px) { .wrap { width:calc(100% - 36px); } .hero { padding-top:38px; } .authors { font-size:18px; gap:6px 20px; margin:22px auto 8px; } .logos { gap:14px; } .logos span { width:auto; flex:1; } .logos i { font-size:11px; } .logos img { height:56px; max-width:110px; } .toc .wrap { justify-content:flex-start; gap:24px; } .stages,.insights { grid-template-columns:1fr; gap:22px; } .stats { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; } section { padding:40px 0; } .intro { font-size:17px; } .gallery { grid-template-columns:1fr; } .rr-tabs { gap:6px; } .rr-tabs button { padding:8px 11px; font-size:13px; } .rr-tag { font-size:11px; top:6px; } .rr-tag.base { left:6px; } .rr-tag.lit { left:calc(50% + 6px); } }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
 
 /* Aligned 256px tiles from the supplied attention figure, displayed without modifying its pixels. */
@@ -138,37 +175,61 @@ footer a { color:var(--muted); }
 </head>
 <body>
 
+<section class="cine" id="intro" aria-label="Intro">
+  <video muted playsinline loop preload="auto" poster="static/images/banner_poster.webp" aria-hidden="true"><source src="static/video/banner.mp4" type="video/mp4"></video>
+  <div class="letterbox top"></div><div class="letterbox bottom"></div>
+  <div class="intro-caps" aria-hidden="true">
+    <p data-at="0.3" data-until="2.0">Most robot policies look <b>everywhere</b>.</p>
+    <p data-at="2.6" data-until="5.4"><b>New lighting.</b></p>
+    <p data-at="5.9" data-until="7.9"><b>New camera.</b></p>
+    <p data-at="8.4" data-until="10.4"><b>New clutter.</b></p>
+    <p data-at="10.9" data-until="12.7">LIT keeps its eyes <b>on the task</b>.</p>
+  </div>
+  <div class="intro-title">
+    <p class="intro-kicker">Latent Interface Training</p>
+    <h2>LIT<span>.</span></h2>
+    <p class="intro-sub">Breaking the vision–action shortcut for generalizable robot foundation models.</p>
+    <div class="intro-stats">
+      <div><b>4</b><span>architectures</span></div>
+      <div><b>+10.7</b><span>pp LIBERO-Plus</span></div>
+      <div><b>+16.7</b><span>pp real robot</span></div>
+    </div>
+  </div>
+  <button class="intro-skip" type="button">Skip intro</button>
+  <a class="intro-scroll" href="#top" aria-label="Scroll to details"><span></span>Scroll</a>
+</section>
+
 <header class="hero" id="top"><div class="wrap">
 <div class="brand">LIT <span aria-hidden="true">🔥</span></div>
 <h1>Breaking the Vision–Action Shortcut: Latent Interface Training for Generalizable Robot Foundation Models</h1>
 <p class="authors">
-      <a href="https://scholar.google.com/citations?user=ayk7FWMAAAAJ" target="_blank" rel="noopener">Jianman Lin</a><sup>1,&lowast;</sup>&ensp;
-      <a href="#">Shailesh Shailesh</a><sup>2,&lowast;</sup>&ensp;
-      <a href="#">Zhongyi Luo</a><sup>3</sup>&ensp;
-      <a href="https://jiafei1224.github.io/" target="_blank" rel="noopener">Jiafei Duan</a><sup>2,&dagger;</sup>
+      <span><a href="https://jianmanlincjx.github.io/Jianman-lin.github.io/" target="_blank" rel="noopener">Jianman Lin</a><sup>1,&lowast;</sup></span>
+      <span><a href="https://shailes-h.github.io/" target="_blank" rel="noopener">Shailesh Shailesh</a><sup>2,&lowast;</sup></span>
+      <span>Zhongyi Luo<sup>3</sup></span>
+      <span><a href="https://jiafei1224.github.io/" target="_blank" rel="noopener">Jiafei Duan</a><sup>2,&dagger;</sup></span>
     </p>
 <p class="notes">* Equal contribution &nbsp; · &nbsp; † Corresponding author</p>
 <div class="logos">
-      <span><i>1</i><img src="static/images/logos/scut.png" alt="South China University of Technology"></span>
-      <span><i>2</i><img src="static/images/logos/nus.png" alt="National University of Singapore"></span>
-      <span><i>3</i><img src="static/images/logos/ntu.png" alt="Nanyang Technological University"></span>
+      <span><img src="static/images/logos/scut.png" alt=""><i><sup>1</sup>South China University of Technology</i></span>
+      <span><img src="static/images/logos/nus.png" alt=""><i><sup>2</sup>National University of Singapore</i></span>
+      <span><img src="static/images/logos/ntu.png" alt=""><i><sup>3</sup>Nanyang Technological University</i></span>
     </div>
 <nav class="links">
       <a href="static/paper/LIT.pdf?v=19afd4185a02">
         <svg viewBox="0 0 16 16"><path d="M4 1.5h5l3.5 3.5v9.5H4z"/><path d="M9 1.5V5h3.5"/></svg>Paper</a>
       <a class="code-link" href="https://github.com/MAGICLAB-NUS/LIT#code">
         <svg viewBox="0 0 16 16"><path d="M6 12.5c-3 1-3-1.5-4-2m8 4v-2.2c0-.6-.1-1-.4-1.3 1.9-.2 3.9-.9 3.9-4.1 0-.9-.3-1.7-.9-2.3.1-.2.4-1.1-.1-2.3 0 0-.7-.2-2.4.9a8.3 8.3 0 0 0-4.2 0C4.2 2.1 3.5 2.3 3.5 2.3c-.5 1.2-.2 2.1-.1 2.3-.6.6-.9 1.4-.9 2.3 0 3.2 2 3.9 3.9 4.1-.3.3-.4.7-.4 1.3v2.2"/></svg>Code</a>
-      <a href="https://magiclab-nus.github.io/LIT/">
-        <svg viewBox="0 0 16 16"><path d="M2 11.5v2h12v-2M8 2v9M4.5 7.5 8 11l3.5-3.5"/></svg>Checkpoints (Coming soon)</a>
-      <a href="https://magiclab-nus.github.io/LIT/">
-        <svg viewBox="0 0 16 16"><ellipse cx="8" cy="3.5" rx="5.5" ry="2"/><path d="M2.5 3.5v9c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2v-9M2.5 8c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2"/></svg>Dataset (Coming soon)</a>
+      <a href="https://huggingface.co/shailes-h/Molmoact2-LIT" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16"><path d="M2 11.5v2h12v-2M8 2v9M4.5 7.5 8 11l3.5-3.5"/></svg>Checkpoints</a>
+      <a href="https://huggingface.co/datasets/shailes-h/yam_bimanual_manipulation" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16"><ellipse cx="8" cy="3.5" rx="5.5" ry="2"/><path d="M2.5 3.5v9c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2v-9M2.5 8c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2"/></svg>Dataset</a>
     </nav>
 </div></header>
 <nav class="toc" aria-label="Sections"><div class="wrap">
 <a href="#overview">Overview</a><a href="#method">Method</a><a href="#realworld">Real-world Exp</a><a href="#results">Results</a><a href="#videos">Videos</a><a href="#analysis">Analysis</a>
 </div></nav>
 <main class="wrap">
-<figure class="teaser"><video autoplay muted loop playsinline controls preload="metadata" aria-label="LIT real-world robot demonstration"><source src="static/video/realworld_demo.mp4?v=b6b76b8bcf8d" type="video/mp4"></video><figcaption>Learning actions that generalize beyond the training scene.</figcaption></figure>
+<figure class="teaser"><video muted loop playsinline controls preload="none" poster="static/images/demo_poster.webp" aria-label="LIT real-world robot demonstration"><source src="static/video/realworld_demo.mp4?v=b6b76b8bcf8d" type="video/mp4"></video><figcaption>Learning actions that generalize beyond the training scene.</figcaption></figure>
 <section id="overview"><p class="kicker">The idea</p><h2>Focus on the goal.</h2>
 <p class="intro">Robots can learn visual shortcuts that fail when the scene changes. <strong>LIT routes vision through a compact, pose-supervised interface</strong> so actions stay grounded in the task. It improves generalization across four robot model architectures.</p>
 <details open><summary>Why visual shortcuts fail</summary><div class="detail-body"><p>Lighting, backgrounds, and camera views can correlate with actions during training. LIT constrains visual conditioning while retaining the spatial information needed to act.</p><figure><img src="static/images/motivation.png" alt="Visual shortcuts and LIT training paradigms" loading="lazy"><figcaption>LIT separates learning to act from learning to use vision.</figcaption></figure></div></details>
@@ -401,5 +462,32 @@ const VIDEOS = [
 })();
 </script>
 </main><footer><div class="wrap"><span>Latent Interface Training · Under review</span><a href="https://github.com/MAGICLAB-NUS/LIT#code">Code &amp; reproduction ↗</a></div></footer>
+<script>
+(() => {
+  // Cinematic intro: captions follow the banner clip, then the title settles in and the clip keeps looping.
+  const intro = document.getElementById('intro'), vid = intro.querySelector('video');
+  const caps = [...intro.querySelectorAll('.intro-caps p')];
+  const TITLE_AT = 12.9;
+  let done = false;
+  const finish = () => { if (done) return; done = true; caps.forEach(c => c.classList.remove('on')); intro.classList.add('done'); };
+  intro.querySelector('.intro-skip').addEventListener('click', () => { finish(); if (vid.currentTime < TITLE_AT) vid.currentTime = TITLE_AT; });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); vid.removeAttribute('loop'); return; }
+  const tick = () => {
+    if (done) return;
+    const t = vid.currentTime;
+    caps.forEach(c => c.classList.toggle('on', t >= +c.dataset.at && t < +c.dataset.until));
+    if (t >= TITLE_AT) finish(); else requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+  vid.play().catch(e => { if (e.name === 'NotAllowedError') finish(); });   // autoplay blocked: show the title over the poster
+  // Only play while on screen; same for the overview video further down.
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+  }), { threshold: 0.25 });
+  io.observe(vid);
+  io.observe(document.querySelector('.teaser video'));
+})();
+</script>
 </body></html>
 <!-- rebuild: 2026-09-16T07:29:42Z -->
