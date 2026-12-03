@@ -84,6 +84,9 @@ sup { font-size:10px; margin-left:2px; color:var(--muted); }
 .links a.code-link { background:#000; border-color:#000; color:#fff; }
 .links a.code-link:hover { background:#252525; border-color:#252525; }
 .links svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.5; }
+.links .stars { display:inline-flex; align-items:center; gap:4px; margin-left:4px; padding-left:10px; border-left:1px solid rgba(255,255,255,.3); font-variant-numeric:tabular-nums; }
+.links .stars svg { width:13px; height:13px; fill:#f7c843; stroke:none; }
+.links .stars b { font-weight:500; }
 .toc { position:sticky; top:0; z-index:20; background:rgba(255,255,255,.97); border-bottom:1px solid var(--rule); margin-top:20px; }
 .toc .wrap { display:flex; justify-content:center; gap:30px; overflow:auto; scrollbar-width:none; }
 .toc a { flex:none; padding:15px 0 12px; text-decoration:none; color:var(--muted); font-size:14px; border-bottom:2px solid transparent; }
@@ -210,7 +213,7 @@ footer a { color:var(--muted); }
       <a href="static/paper/LIT.pdf?v=19afd4185a02">
         <svg viewBox="0 0 16 16"><path d="M4 1.5h5l3.5 3.5v9.5H4z"/><path d="M9 1.5V5h3.5"/></svg>Paper</a>
       <a class="code-link" href="https://github.com/MAGICLAB-NUS/LIT#code">
-        <svg viewBox="0 0 16 16"><path d="M6 12.5c-3 1-3-1.5-4-2m8 4v-2.2c0-.6-.1-1-.4-1.3 1.9-.2 3.9-.9 3.9-4.1 0-.9-.3-1.7-.9-2.3.1-.2.4-1.1-.1-2.3 0 0-.7-.2-2.4.9a8.3 8.3 0 0 0-4.2 0C4.2 2.1 3.5 2.3 3.5 2.3c-.5 1.2-.2 2.1-.1 2.3-.6.6-.9 1.4-.9 2.3 0 3.2 2 3.9 3.9 4.1-.3.3-.4.7-.4 1.3v2.2"/></svg>Code</a>
+        <svg viewBox="0 0 16 16"><path d="M6 12.5c-3 1-3-1.5-4-2m8 4v-2.2c0-.6-.1-1-.4-1.3 1.9-.2 3.9-.9 3.9-4.1 0-.9-.3-1.7-.9-2.3.1-.2.4-1.1-.1-2.3 0 0-.7-.2-2.4.9a8.3 8.3 0 0 0-4.2 0C4.2 2.1 3.5 2.3 3.5 2.3c-.5 1.2-.2 2.1-.1 2.3-.6.6-.9 1.4-.9 2.3 0 3.2 2 3.9 3.9 4.1-.3.3-.4.7-.4 1.3v2.2"/></svg>Code<span class="stars" aria-label="102 GitHub stars"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2 4.2 4.6.6-3.4 3.2.9 4.6L8 11.5l-4.1 2.3.9-4.6L1.4 6l4.6-.6z"/></svg><b>102</b></span></a>
       <a href="https://huggingface.co/shailes-h/Molmoact2-LIT" target="_blank" rel="noopener">
         <svg viewBox="0 0 16 16"><path d="M2 11.5v2h12v-2M8 2v9M4.5 7.5 8 11l3.5-3.5"/></svg>Checkpoints</a>
       <a href="https://huggingface.co/datasets/shailes-h/yam_bimanual_manipulation" target="_blank" rel="noopener">
@@ -485,6 +488,21 @@ const VIDEOS = [
     (zoomed ? [wall, main] : [wall]).forEach(v => e.isIntersecting ? v.play().catch(() => {}) : v.pause());
   }, { threshold: 0.2 });
   io.observe(intro);
+})();
+</script>
+<script>
+(() => {
+  // Live GitHub star count on the Code button, cached for 6 hours (same approach as shailes-h.github.io).
+  const el = document.querySelector('.links .stars'); if (!el) return;
+  const repo = 'MAGICLAB-NUS/LIT', key = 'github-stars:' + repo;
+  const render = n => { el.querySelector('b').textContent = n; el.setAttribute('aria-label', n + ' GitHub stars'); };
+  try { const c = JSON.parse(localStorage.getItem(key)); if (c && Date.now() - c.time < 6 * 3600e3) return render(c.stars); } catch (e) {}
+  fetch('https://api.github.com/repos/' + repo).then(r => r.ok ? r.json() : null).then(d => {
+    if (d && typeof d.stargazers_count === 'number') {
+      render(d.stargazers_count);
+      try { localStorage.setItem(key, JSON.stringify({ stars: d.stargazers_count, time: Date.now() })); } catch (e) {}
+    }
+  }).catch(() => {});
 })();
 </script>
 </body></html>
