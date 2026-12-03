@@ -24,39 +24,38 @@ a:hover { color:#143d81; }
 button, summary, a { -webkit-tap-highlight-color:transparent; }
 :focus-visible { outline:3px solid #6d9be3; outline-offset:5px; }
 .wrap { width:min(100% - 48px,1040px); margin:auto; }
-/* Cinematic intro: the banner clip with timed captions, then the title. */
-.cine { padding:0; border:0; --ease:cubic-bezier(.2,.7,.2,1); position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden; background:#05070d; color:#fff; }
-.cine video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-.cine::after { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(90deg,rgba(5,7,13,.86) 0%,rgba(5,7,13,.55) 45%,rgba(5,7,13,.08) 80%),linear-gradient(0deg,rgba(5,7,13,.6),transparent 40%); opacity:0; transition:opacity 1.4s var(--ease); }
-.cine.done::after { opacity:1; }
-.letterbox { position:absolute; left:0; right:0; height:9vh; background:#000; z-index:2; transition:transform 1.4s var(--ease); }
-.letterbox.top { top:0; } .letterbox.bottom { bottom:0; }
-.cine.done .letterbox.top { transform:translateY(-100%); } .cine.done .letterbox.bottom { transform:translateY(100%); }
-.intro-caps { position:absolute; left:0; right:0; bottom:calc(9vh + 36px); z-index:3; pointer-events:none; }
-.intro-caps p { position:absolute; left:50%; bottom:0; width:min(92vw,900px); margin:0; text-align:center; color:rgba(255,255,255,.86); font-size:clamp(22px,3vw,38px); font-weight:500; letter-spacing:-.02em; line-height:1.25; text-shadow:0 2px 24px #000a; transform:translate(-50%,14px); opacity:0; filter:blur(8px); transition:opacity .6s var(--ease),transform .6s var(--ease),filter .6s var(--ease); }
-.intro-caps b { color:#fff; font-weight:600; }
-.intro-caps p.on { opacity:1; transform:translate(-50%,0); filter:none; }
-.intro-title { position:absolute; z-index:3; left:max(6vw,24px); top:50%; transform:translateY(-50%); max-width:640px; pointer-events:none; }
-.intro-title > * { opacity:0; transform:translateY(24px); filter:blur(10px); transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease); }
-.cine.done .intro-title > * { opacity:1; transform:none; filter:none; }
-.cine.done .intro-title > :nth-child(2) { transition-delay:.12s; } .cine.done .intro-title > :nth-child(3) { transition-delay:.3s; } .cine.done .intro-title > :nth-child(4) { transition-delay:.45s; }
+/* Intro: a wall of real and simulated robot clips that zooms into the main demo video. */
+.cine { --ease:cubic-bezier(.65,0,.25,1); position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden; background:#05070d; color:#fff; padding:0; border:0; }
+.wall-stage { position:absolute; left:50%; top:50%; width:2080px; height:1198px; transform:translate(-50%,-50%) scale(var(--s0,.5)); transform-origin:50% 50%; will-change:transform; }
+.cine.zoom .wall-stage { transform:translate(-50%,-50%) scale(var(--s1,1)); transition:transform 3s var(--ease); }
+.cine.instant .wall-stage { transition:none; }
+.wall-stage > video { position:absolute; inset:0; width:100%; height:100%; display:block; }
+.main-frame { position:absolute; left:696px; top:402px; width:688px; height:394px; border-radius:6px; overflow:hidden; background:#000; box-shadow:0 0 0 0 rgba(5,7,13,0); transition:box-shadow 1.6s ease, border-radius 1s ease; }
+.cine.done .main-frame { border-radius:4px; box-shadow:0 0 0 2400px rgba(5,7,13,.58), 0 12px 60px rgba(0,0,0,.6); }
+.main-frame video { width:100%; height:100%; object-fit:cover; display:block; }
+.cine::before { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:radial-gradient(ellipse at center,rgba(5,7,13,.45),rgba(5,7,13,.85)); transition:opacity 1.2s ease; }
+.cine.zoom::before { opacity:0; }
+.intro-title { position:absolute; z-index:3; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:0 24px; pointer-events:none; transition:opacity .9s ease, transform 1.4s var(--ease), filter .9s ease; }
+.cine.zoom .intro-title { opacity:0; transform:scale(1.15); filter:blur(8px); }
 .intro-kicker { margin:0 0 12px; color:#8fb3ff; font-size:13px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; }
 .intro-title h2 { margin:0; font-size:clamp(72px,11vw,150px); line-height:.9; font-weight:600; letter-spacing:-.05em; color:#fff; }
-.intro-title h2 span { background:linear-gradient(95deg,#6d9be3,#c3d6ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
-.intro-sub { margin:18px 0 30px; max-width:560px; color:rgba(255,255,255,.76); font-size:clamp(18px,1.8vw,23px); line-height:1.4; text-align:left; }
-.intro-stats { display:flex; gap:34px; }
-.intro-stats b { display:block; font-size:clamp(24px,2.6vw,34px); font-weight:600; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
-.intro-stats span { font-size:12px; color:rgba(255,255,255,.58); text-transform:uppercase; letter-spacing:.1em; }
-.intro-skip { position:absolute; z-index:4; right:22px; top:calc(9vh + 18px); border:0; background:rgba(255,255,255,.12); color:rgba(255,255,255,.85); font:500 13px "IBM Plex Sans",sans-serif; padding:8px 14px; border-radius:999px; cursor:pointer; backdrop-filter:blur(8px); transition:opacity .6s; }
-.intro-skip:hover { background:rgba(255,255,255,.2); }
+.intro-title h2 span { color:#6d9be3; }
+.intro-sub { margin:18px 0 0; max-width:620px; color:rgba(255,255,255,.8); font-size:clamp(18px,1.8vw,23px); line-height:1.4; text-align:center; }
+.intro-title > * { animation:rise 1s cubic-bezier(.2,.7,.2,1) both; } .intro-title > :nth-child(2) { animation-delay:.12s; } .intro-title > :nth-child(3) { animation-delay:.28s; }
+@keyframes rise { from { opacity:0; transform:translateY(20px); filter:blur(8px); } }
+.intro-btn { position:absolute; z-index:4; border:0; background:rgba(255,255,255,.12); color:rgba(255,255,255,.88); font:500 13px "IBM Plex Sans",sans-serif; padding:8px 14px; border-radius:999px; cursor:pointer; backdrop-filter:blur(8px); transition:opacity .6s, background .2s; }
+.intro-btn:hover { background:rgba(255,255,255,.22); }
+.intro-skip { right:22px; top:22px; }
 .cine.done .intro-skip { opacity:0; pointer-events:none; }
-.intro-scroll { position:absolute; z-index:4; left:50%; bottom:26px; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:10px; color:rgba(255,255,255,.65); font-size:12px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; text-decoration:none; opacity:0; transition:opacity 1s .8s; }
+.intro-full { left:50%; bottom:86px; transform:translateX(-50%); opacity:0; pointer-events:none; }
+.cine.done .intro-full { opacity:1; pointer-events:auto; }
+.intro-scroll { position:absolute; z-index:4; left:50%; bottom:20px; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:8px; color:rgba(255,255,255,.65); font-size:12px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; text-decoration:none; opacity:0; transition:opacity 1s .6s; }
 .intro-scroll:hover { color:#fff; }
 .cine.done .intro-scroll { opacity:1; }
-.intro-scroll span { width:22px; height:36px; border:2px solid currentColor; border-radius:12px; position:relative; }
-.intro-scroll span::after { content:""; position:absolute; left:50%; top:7px; width:3px; height:7px; margin-left:-1.5px; border-radius:2px; background:currentColor; animation:wheel 1.6s infinite; }
-@keyframes wheel { 0% { transform:translateY(0); opacity:1; } 100% { transform:translateY(12px); opacity:0; } }
-@media(max-width:640px) { .cine video { top:16vh; bottom:auto; height:auto; aspect-ratio:16/9; } .intro-caps { bottom:auto; top:calc(16vh + 56.25vw + 64px); } .intro-caps p { bottom:auto; top:0; font-size:24px; } .intro-title { left:20px; right:20px; top:auto; bottom:calc(9vh + 80px); transform:none; } .intro-stats { gap:20px; } .intro-skip { top:calc(9vh + 12px); right:14px; } .cine::after { background:linear-gradient(0deg,rgba(5,7,13,.92) 10%,rgba(5,7,13,.35) 60%,rgba(5,7,13,.1)); } }
+.intro-scroll span { width:20px; height:32px; border:2px solid currentColor; border-radius:11px; position:relative; }
+.intro-scroll span::after { content:""; position:absolute; left:50%; top:6px; width:3px; height:6px; margin-left:-1.5px; border-radius:2px; background:currentColor; animation:wheel 1.6s infinite; }
+@keyframes wheel { 0% { transform:translateY(0); opacity:1; } 100% { transform:translateY(11px); opacity:0; } }
+@media(max-width:640px) { .cine { height:78svh; min-height:480px; } .intro-skip { top:14px; right:14px; } .intro-full { bottom:70px; } }
 .hero { padding:64px 0 28px; text-align:center; }
 .venue,.kicker { color:var(--accent); font-size:12px; letter-spacing:.12em; font-weight:600; text-transform:uppercase; margin:0 0 14px; }
 .brand { display:inline-flex; align-items:center; gap:10px; padding:8px 20px; border:1px solid #d8e2f2; border-radius:8px; font-weight:600; letter-spacing:.12em; font-size:28px; color:var(--accent); margin-bottom:20px; }
@@ -84,9 +83,6 @@ sup { font-size:10px; margin-left:2px; color:var(--muted); }
 .toc .wrap { display:flex; justify-content:center; gap:30px; overflow:auto; scrollbar-width:none; }
 .toc a { flex:none; padding:15px 0 12px; text-decoration:none; color:var(--muted); font-size:14px; border-bottom:2px solid transparent; }
 .toc a.on,.toc a:hover { border-color:var(--accent); color:var(--accent); }
-.teaser { margin:32px auto 0; }
-.teaser video { display:block; width:100%; border-radius:10px; background:#f5f6f8; }
-.teaser figcaption { text-align:center; }
 section { padding:58px 0; border-bottom:1px solid var(--rule); }
 h2 { font-size:clamp(27px,3.5vw,36px); line-height:1.2; letter-spacing:-.025em; font-weight:500; margin:0 0 16px; text-wrap:balance; }
 h3 { font-size:18px; line-height:1.4; font-weight:500; margin:26px 0 10px; }
@@ -175,27 +171,18 @@ footer a { color:var(--muted); }
 </head>
 <body>
 
-<section class="cine" id="intro" aria-label="Intro">
-  <video muted playsinline loop preload="auto" poster="static/images/banner_poster.webp" aria-hidden="true"><source src="static/video/banner.mp4" type="video/mp4"></video>
-  <div class="letterbox top"></div><div class="letterbox bottom"></div>
-  <div class="intro-caps" aria-hidden="true">
-    <p data-at="0.3" data-until="2.0">Most robot policies look <b>everywhere</b>.</p>
-    <p data-at="2.6" data-until="5.4"><b>New lighting.</b></p>
-    <p data-at="5.9" data-until="7.9"><b>New camera.</b></p>
-    <p data-at="8.4" data-until="10.4"><b>New clutter.</b></p>
-    <p data-at="10.9" data-until="12.7">LIT keeps its eyes <b>on the task</b>.</p>
+<section class="cine" id="intro" aria-label="Intro: real and simulated robot rollouts around the LIT demo video">
+  <div class="wall-stage">
+    <video class="wall" muted playsinline loop preload="auto" poster="static/images/wall_poster.webp" aria-hidden="true"><source src="static/video/wall.mp4" type="video/mp4"></video>
+    <div class="main-frame"><video class="main" muted playsinline loop preload="none" poster="static/images/demo_poster.webp" aria-label="LIT real-world robot demonstration"><source src="static/video/realworld_demo.mp4?v=b6b76b8bcf8d" type="video/mp4"></video></div>
   </div>
   <div class="intro-title">
     <p class="intro-kicker">Latent Interface Training</p>
     <h2>LIT<span>.</span></h2>
     <p class="intro-sub">Breaking the vision–action shortcut for generalizable robot foundation models.</p>
-    <div class="intro-stats">
-      <div><b>4</b><span>architectures</span></div>
-      <div><b>+10.7</b><span>pp LIBERO-Plus</span></div>
-      <div><b>+16.7</b><span>pp real robot</span></div>
-    </div>
   </div>
-  <button class="intro-skip" type="button">Skip intro</button>
+  <button class="intro-btn intro-skip" type="button">Skip intro</button>
+  <button class="intro-btn intro-full" type="button">Watch full screen</button>
   <a class="intro-scroll" href="#top" aria-label="Scroll to details"><span></span>Scroll</a>
 </section>
 
@@ -229,7 +216,7 @@ footer a { color:var(--muted); }
 <a href="#overview">Overview</a><a href="#method">Method</a><a href="#realworld">Real-world Exp</a><a href="#results">Results</a><a href="#videos">Videos</a><a href="#analysis">Analysis</a>
 </div></nav>
 <main class="wrap">
-<figure class="teaser"><video muted loop playsinline controls preload="none" poster="static/images/demo_poster.webp" aria-label="LIT real-world robot demonstration"><source src="static/video/realworld_demo.mp4?v=b6b76b8bcf8d" type="video/mp4"></video><figcaption>Learning actions that generalize beyond the training scene.</figcaption></figure>
+
 <section id="overview"><p class="kicker">The idea</p><h2>Focus on the goal.</h2>
 <p class="intro">Robots can learn visual shortcuts that fail when the scene changes. <strong>LIT routes vision through a compact, pose-supervised interface</strong> so actions stay grounded in the task. It improves generalization across four robot model architectures.</p>
 <details open><summary>Why visual shortcuts fail</summary><div class="detail-body"><p>Lighting, backgrounds, and camera views can correlate with actions during training. LIT constrains visual conditioning while retaining the spatial information needed to act.</p><figure><img src="static/images/motivation.png" alt="Visual shortcuts and LIT training paradigms" loading="lazy"><figcaption>LIT separates learning to act from learning to use vision.</figcaption></figure></div></details>
@@ -464,29 +451,39 @@ const VIDEOS = [
 </main><footer><div class="wrap"><span>Latent Interface Training · Under review</span><a href="https://github.com/MAGICLAB-NUS/LIT#code">Code &amp; reproduction ↗</a></div></footer>
 <script>
 (() => {
-  // Cinematic intro: captions follow the banner clip, then the title settles in and the clip keeps looping.
-  const intro = document.getElementById('intro'), vid = intro.querySelector('video');
-  const caps = [...intro.querySelectorAll('.intro-caps p')];
-  const TITLE_AT = 12.9;
-  let done = false;
-  const finish = () => { if (done) return; done = true; caps.forEach(c => c.classList.remove('on')); intro.classList.add('done'); };
-  intro.querySelector('.intro-skip').addEventListener('click', () => { finish(); if (vid.currentTime < TITLE_AT) vid.currentTime = TITLE_AT; });
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); vid.removeAttribute('loop'); return; }
-  const tick = () => {
-    if (done) return;
-    const t = vid.currentTime;
-    caps.forEach(c => c.classList.toggle('on', t >= +c.dataset.at && t < +c.dataset.until));
-    if (t >= TITLE_AT) finish(); else requestAnimationFrame(tick);
+  // Intro: start on the full wall of clips, then zoom into the main demo video in the centre.
+  const intro = document.getElementById('intro');
+  const wall = intro.querySelector('video.wall'), main = intro.querySelector('video.main');
+  const W = 2080, H = 1198, MW = 688, MH = 394;
+  const fit = () => {
+    const vw = intro.clientWidth, vh = intro.clientHeight;
+    const s1 = Math.min((vw < 700 ? .94 : .64) * vw / MW, .66 * vh / MH);
+    const s0 = Math.min(Math.max(vw / W, vh / H), s1 / 1.45);
+    intro.style.setProperty('--s0', s0); intro.style.setProperty('--s1', s1);
   };
-  requestAnimationFrame(tick);
-  vid.play().catch(e => { if (e.name === 'NotAllowedError') finish(); });   // autoplay blocked: show the title over the poster
-  // Only play while on screen; same for the overview video further down.
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    const v = e.target;
-    if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
-  }), { threshold: 0.25 });
-  io.observe(vid);
-  io.observe(document.querySelector('.teaser video'));
+  fit(); addEventListener('resize', fit);
+  let zoomed = false, done = false;
+  const settle = () => { if (!done) { done = true; intro.classList.add('done'); } };
+  const zoom = instant => {
+    if (zoomed) return; zoomed = true;
+    if (instant) intro.classList.add('instant');
+    intro.classList.add('zoom');
+    main.currentTime = 0; main.play().catch(() => {});
+    if (instant) settle(); else setTimeout(settle, 2700);
+  };
+  intro.querySelector('.intro-skip').addEventListener('click', () => zoom(true));
+  intro.querySelector('.intro-full').addEventListener('click', () => {
+    main.controls = true;
+    if (main.requestFullscreen) main.requestFullscreen().catch(() => {}); else if (main.webkitEnterFullscreen) main.webkitEnterFullscreen();
+  });
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) main.controls = false; });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) zoom(true);
+  else setTimeout(() => zoom(false), 2600);
+  // Play only while on screen.
+  const io = new IntersectionObserver(([e]) => {
+    (zoomed ? [wall, main] : [wall]).forEach(v => e.isIntersecting ? v.play().catch(() => {}) : v.pause());
+  }, { threshold: 0.2 });
+  io.observe(intro);
 })();
 </script>
 </body></html>
