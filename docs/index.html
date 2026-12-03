@@ -43,8 +43,8 @@ button, summary, a { -webkit-tap-highlight-color:transparent; }
 .intro-sub { margin:18px 0 0; max-width:620px; color:rgba(255,255,255,.8); font-size:clamp(18px,1.8vw,23px); line-height:1.4; text-align:center; }
 .intro-title > * { animation:rise 1s cubic-bezier(.2,.7,.2,1) both; } .intro-title > :nth-child(2) { animation-delay:.12s; } .intro-title > :nth-child(3) { animation-delay:.28s; }
 @keyframes rise { from { opacity:0; transform:translateY(20px); filter:blur(8px); } }
-.intro-btn { position:absolute; z-index:4; border:0; background:rgba(255,255,255,.12); color:rgba(255,255,255,.88); font:500 13px "IBM Plex Sans",sans-serif; padding:8px 14px; border-radius:999px; cursor:pointer; backdrop-filter:blur(8px); transition:opacity .6s, background .2s; }
-.intro-btn:hover { background:rgba(255,255,255,.22); }
+.intro-btn { position:absolute; text-decoration:none; z-index:4; border:0; background:rgba(255,255,255,.12); color:rgba(255,255,255,.88); font:500 13px "IBM Plex Sans",sans-serif; padding:8px 14px; border-radius:999px; cursor:pointer; backdrop-filter:blur(8px); transition:opacity .6s, background .2s; }
+.intro-btn:hover { background:rgba(255,255,255,.22); color:#fff; }
 .intro-skip { right:22px; top:22px; }
 .cine.done .intro-skip { opacity:0; pointer-events:none; }
 .intro-full { left:50%; bottom:86px; transform:translateX(-50%); opacity:0; pointer-events:none; }
@@ -57,6 +57,9 @@ button, summary, a { -webkit-tap-highlight-color:transparent; }
 @keyframes wheel { 0% { transform:translateY(0); opacity:1; } 100% { transform:translateY(11px); opacity:0; } }
 @media(max-width:640px) { .cine { height:78svh; min-height:480px; } .intro-skip { top:14px; right:14px; } .intro-full { bottom:70px; } }
 .hero { padding:64px 0 28px; text-align:center; }
+.teaser { margin:32px auto 0; }
+.teaser video { display:block; width:100%; border-radius:10px; background:#f5f6f8; }
+.teaser figcaption { text-align:center; }
 .venue,.kicker { color:var(--accent); font-size:12px; letter-spacing:.12em; font-weight:600; text-transform:uppercase; margin:0 0 14px; }
 .brand { display:inline-flex; align-items:center; gap:10px; padding:8px 20px; border:1px solid #d8e2f2; border-radius:8px; font-weight:600; letter-spacing:.12em; font-size:28px; color:var(--accent); margin-bottom:20px; }
 h1 { max-width:1000px; font-size:clamp(30px,4.5vw,48px); font-weight:600; letter-spacing:-.03em; line-height:1.15; margin:0 auto 18px; text-align:center; text-wrap:balance; }
@@ -174,7 +177,7 @@ footer a { color:var(--muted); }
 <section class="cine" id="intro" aria-label="Intro: real and simulated robot rollouts around the LIT demo video">
   <div class="wall-stage">
     <video class="wall" muted playsinline loop preload="auto" poster="static/images/wall_poster.webp" aria-hidden="true"><source src="static/video/wall.mp4" type="video/mp4"></video>
-    <div class="main-frame"><video class="main" muted playsinline loop preload="none" poster="static/images/demo_poster.webp" aria-label="LIT real-world robot demonstration"><source src="static/video/realworld_demo.mp4?v=b6b76b8bcf8d" type="video/mp4"></video></div>
+    <div class="main-frame"><video class="main" muted playsinline loop preload="auto" poster="static/images/teaser_poster.webp" aria-hidden="true"><source src="static/video/teaser.mp4" type="video/mp4"></video></div>
   </div>
   <div class="intro-title">
     <p class="intro-kicker">Latent Interface Training</p>
@@ -182,7 +185,7 @@ footer a { color:var(--muted); }
     <p class="intro-sub">Breaking the vision–action shortcut for generalizable robot foundation models.</p>
   </div>
   <button class="intro-btn intro-skip" type="button">Skip intro</button>
-  <button class="intro-btn intro-full" type="button">Watch full screen</button>
+  <a class="intro-btn intro-full" href="#demo">Watch the full video</a>
   <a class="intro-scroll" href="#top" aria-label="Scroll to details"><span></span>Scroll</a>
 </section>
 
@@ -216,6 +219,7 @@ footer a { color:var(--muted); }
 <a href="#overview">Overview</a><a href="#method">Method</a><a href="#realworld">Real-world Exp</a><a href="#results">Results</a><a href="#videos">Videos</a><a href="#analysis">Analysis</a>
 </div></nav>
 <main class="wrap">
+<figure class="teaser" id="demo"><video autoplay muted loop playsinline controls preload="metadata" aria-label="LIT real-world robot demonstration"><source src="static/video/realworld_demo.mp4?v=b6b76b8bcf8d" type="video/mp4"></video><figcaption>Learning actions that generalize beyond the training scene.</figcaption></figure>
 
 <section id="overview"><p class="kicker">The idea</p><h2>Focus on the goal.</h2>
 <p class="intro">Robots can learn visual shortcuts that fail when the scene changes. <strong>LIT routes vision through a compact, pose-supervised interface</strong> so actions stay grounded in the task. It improves generalization across four robot model architectures.</p>
@@ -472,11 +476,6 @@ const VIDEOS = [
     if (instant) settle(); else setTimeout(settle, 2700);
   };
   intro.querySelector('.intro-skip').addEventListener('click', () => zoom(true));
-  intro.querySelector('.intro-full').addEventListener('click', () => {
-    main.controls = true;
-    if (main.requestFullscreen) main.requestFullscreen().catch(() => {}); else if (main.webkitEnterFullscreen) main.webkitEnterFullscreen();
-  });
-  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) main.controls = false; });
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) zoom(true);
   else setTimeout(() => zoom(false), 2600);
   // Play only while on screen.
